@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ការអញ្ជើញ - Khmer wedding Invitation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Khmer OS', Arial, sans-serif;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .invitation-card {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4B5 100%);
+            border: 8px solid #8B4513;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out, glow 3s ease-in-out infinite;
+            transform: translateY(0);
+        }
+
+        .invitation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(139, 69, 19, 0.03) 10px, rgba(139, 69, 19, 0.03) 20px);
+            pointer-events: none;
+        }
+
+        .decorative-top {
+            font-size: 30px;
+            margin-bottom: 20px;
+            letter-spacing: 5px;
+            animation: fadeInDown 0.8s ease-out 0.2s both;
+        }
+
+        .title {
+            font-size: 32px;
+            color: #8B4513;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out 0.3s both, pulse 2s ease-in-out 1s infinite;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #D2691E;
+            margin-bottom: 25px;
+            font-style: italic;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #8B4513, transparent);
+            margin: 20px 0;
+            border-radius: 2px;
+            animation: expandWidth 0.8s ease-out 0.5s both;
+        }
+
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .event-section {
+            margin: 20px 0;
+        }
+
+        .label {
+            font-size: 14px;
+            color: #8B4513;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .event-detail {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .date-time {
+            background: rgba(139, 69, 19, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #8B4513;
+            animation: slideInLeft 0.6s ease-out 0.6s both;
+        }
+
+        .location {
+            background: rgba(210, 105, 30, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #D2691E;
+            animation: slideInRight 0.6s ease-out 0.7s both;
+        }
+
+        .honor {
+            font-size: 16px;
+            color: #8B4513;
+            margin: 25px 0 15px 0;
+            font-style: italic;
+        }
+
+        .hosts {
+            font-size: 17px;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #8B4513;
+            font-style: italic;
+            animation: fadeInUp 0.8s ease-out 0.9s both;
+        }
+
+        .decorative-bottom {
+            font-size: 25px;
+            margin-top: 20px;
+            letter-spacing: 3px;
+            animation: fadeInUp 0.8s ease-out 1s both, float 3s ease-in-out infinite;
+        }
+
+        @media (max-width: 480px) {
+            .invitation-card {
+                padding: 30px 20px;
+            }
+
+            .title {
+                font-size: 26px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .event-detail {
+                font-size: 16px;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+                opacity: 0;
+            }
+            to {
+                width: 100%;
+                opacity: 1;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                box-shadow: 0 20px 80px rgba(139, 69, 19, 0.6);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(139, 69, 19, 0.3);
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(139, 69, 19, 0.8);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes gentleSway {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(8px);
+            }
+        }
+
+        @keyframes subtleBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            25% {
+                transform: translateY(-5px);
+            }
+            75% {
+                transform: translateY(5px);
+            }
+        }
+
+        @keyframes subtleFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes tiltRotate {
+            0%, 100% {
+                transform: rotateZ(-2deg);
+            }
+            50% {
+                transform: rotateZ(2deg);
+            }
+        }
+
+        /* Payment & Gallery Styles */
+        body {
+            font-family: 'Khmer OS', Arial, sans-serif;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .payment-section {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4B5 100%);
+            border: 8px solid #8B4513;
+            border-radius: 15px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            animation: slideUp 0.8s ease-out 1.2s both, subtleFloat 4s ease-in-out 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .payment-section:hover {
+            box-shadow: 0 25px 70px rgba(139, 69, 19, 0.5);
+        }
+
+        .payment-title {
+            font-size: 24px;
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-weight: bold;
+            animation: fadeInUp 0.8s ease-out 1.3s both;
+        }
+
+        .qr-code-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border: 3px dashed #D2691E;
+            animation: fadeInUp 0.8s ease-out 1.4s both, pulse 2s ease-in-out 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .qr-code-box:hover {
+            box-shadow: 0 10px 30px rgba(210, 105, 30, 0.3);
+            border: 3px solid #D2691E;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            margin: 0 auto;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #999;
+            border: 2px solid #ccc;
+        }
+
+        .payment-methods {
+            margin: 20px 0;
+            animation: fadeInUp 0.8s ease-out 1.5s both;
+        }
+
+        .payment-method {
+            background: rgba(139, 69, 19, 0.08);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border-left: 4px solid #D2691E;
+            font-size: 14px;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+        .payment-method:hover {
+            background: rgba(139, 69, 19, 0.2);
+            border-left: 8px solid #D2691E;
+            transform: translateX(10px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        .address-section {
+            width: 100%;
+            max-width: 500px;
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4B5 100%);
+            border: 8px solid #8B4513;
+            border-radius: 15px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            animation: slideUp 0.8s ease-out 1.3s both, subtleFloat 4s ease-in-out 2.2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .address-section:hover {
+            box-shadow: 0 25px 70px rgba(139, 69, 19, 0.5);
+        }
+
+        .address-title {
+            font-size: 24px;
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-weight: bold;
+            animation: fadeInUp 0.8s ease-out 1.4s both;
+        }
+
+        .address-box {
+            background: rgba(139, 69, 19, 0.08);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #8B4513;
+            margin: 15px 0;
+            font-size: 14px;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 1.5s both, subtleBounce 4s ease-in-out 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .address-box:hover {
+            border-left: 8px solid #8B4513;
+            background: rgba(139, 69, 19, 0.15);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.3);
+        }
+
+        .gallery-section {
+            width: 100%;
+            background: linear-gradient(135deg, #FFF8DC 0%, #FFE4B5 100%);
+            border: 8px solid #8B4513;
+            border-radius: 15px;
+            padding: 30px 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            margin-top: 20px;
+            animation: slideUp 0.8s ease-out 1.4s both, subtleFloat 4s ease-in-out 2.4s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-section:hover {
+            box-shadow: 0 25px 70px rgba(139, 69, 19, 0.5);
+        }
+
+        .gallery-title {
+            font-size: 24px;
+            color: #8B4513;
+            margin-bottom: 20px;
+            font-weight: bold;
+            animation: fadeInUp 0.8s ease-out 1.5s both;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .photo-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            aspect-ratio: 1;
+            background: #ddd;
+            border: 3px solid #8B4513;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: fadeInUp 0.8s ease-out both, tiltRotate 6s ease-in-out infinite;
+        }
+
+        .photo-item:nth-child(1) { animation-delay: 1.6s, 2.5s; }
+        .photo-item:nth-child(2) { animation-delay: 1.7s, 2.6s; }
+        .photo-item:nth-child(3) { animation-delay: 1.8s, 2.7s; }
+        .photo-item:nth-child(4) { animation-delay: 1.9s, 2.8s; }
+        .photo-item:nth-child(5) { animation-delay: 2s, 2.9s; }
+        .photo-item:nth-child(6) { animation-delay: 2.1s, 3s; }
+
+        .photo-item:hover {
+            transform: scale(1.15) rotateZ(-3deg);
+            box-shadow: 0 15px 40px rgba(139, 69, 19, 0.6);
+            z-index: 10;
+            animation: none;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            font-size: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .payment-section,
+            .address-section {
+                max-width: 100%;
+            }
+
+            .photo-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invitation-card">
+        <div class="decorative-top">✦ ✦ ✦</div>
+        
+        <div class="title">ការអញ្ជើញ</div>
+        <div class="subtitle">Cordially Invite You</div>
+        
+        <div class="divider"></div>
+        
+        <div class="content">
+            <div class="honor">
+                នៅលើការរៀបចំ
+                <br>
+                On the Occasion of
+            </div>
+            
+            <div class="event-detail" style="font-size: 22px; color: #8B4513; font-weight: bold;">
+                ម៉ូត​​​​​ ណាវីន ❤️ ជុំ​ សេរីរត្ន័
+                <br>
+                <span style="font-size: 18px;">A Khmer Traditional Celebration</span>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="date-time">
+                <div class="label">📅 ថ្ងៃ និង ម៉ោង / Date & Time</div>
+                <div class="event-detail">
+                     ថ្ងៃ សៅរ៍<br>
+                    Saturday, December 22, 2026<br>
+                    ម៉ោង 5:00 ល្ងាច
+                </div>
+            </div>
+            
+            <div class="location">
+                <div class="label">📍 ទីកន្លែង / Venue</div>
+                <div class="event-detail">
+                    សាលព្រឹត្តិការណ៍ Cityhall <br>
+                    Battambang Event Hall<br>
+                    Battambang, Cambodia
+                </div>
+            </div>
+            
+            <div class="hosts">
+                ដោយគោរព,<br>
+                With Warm Regards,<br>
+                <br>
+                គ្រួសារ រីករាយ<br>
+                The Rikreay Family
+            </div>
+            
+            <div class="footer">
+                សូមអរគុណ<br>
+                RSVP by February 22, 2026
+            </div>
+        </div>
+        
+        <div class="decorative-bottom">✦ ✦ ✦</div>
+    </div>
+
+    <!-- Payment Section -->
+    <div class="payment-section">
+        <div class="payment-title">💳 របៀបចែងលុយ / Payment</div>
+        <div class="divider"></div>
+        
+        <div class="qr-code-box">
+            <div class="label">QR Code ទូទាត់ប្រាក់</div>
+            <div class="qr-placeholder">
+                [QR Code Image]
+            </div>
+        </div>
+        
+        <div class="payment-methods">
+            <div class="label"> Payment Methods</div> 
+            </div>
+            <div class="payment-method">
+                🏦 <strong>Bank Transfer:</strong><br>
+                Account: 12345678<br>
+                Bank: ABA Banking
+            </div>
+            <div class="payment-method">
+                💵 <strong>Cash Gift:</strong><br>
+                USD or KHR Accepted
+            </div>
+        </div>
+    </div>
+
+    <!-- Address Section -->
+    <div class="address-section">
+        <div class="address-title">📍 주소 / Address</div>
+        <div class="divider"></div>
+        
+        <div class="address-box">
+            <strong>ព្រឹត្តិការណ៍</strong><br>
+            Venue Address
+            <hr style="margin: 10px 0; border: none; border-top: 1px solid #8B4513;">
+            Battambang Event Hall<br>
+            526, Krong Battambang<br>
+            Battambang Province<br>
+            <br>
+    </div>
+
+    <!-- Gallery Section -->
+    <div class="gallery-section">
+        <div class="gallery-title">📸  Pre-Wedding Photos</div>
+        <div class="divider"></div>
+        
+        <div class="photo-grid">
+            <div class="photo-item">
+                <div class="photo-placeholder">📷</div>
+            </div>
+            <div class="photo-item">
+                <div class="photo-placeholder">💑</div>
+            </div>
+            <div class="photo-item">
+                <div class="photo-placeholder">🌸</div>
+            </div>
+            <div class="photo-item">
+                <div class="photo-placeholder">💍</div>
+            </div>
+            <div class="photo-item">
+                <div class="photo-placeholder">💕</div>
+            </div>
+            <div class="photo-item">
+                <div class="photo-placeholder">✨</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
